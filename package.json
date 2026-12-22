@@ -1,0 +1,94 @@
+{
+  "name": "papertrade-copytrade",
+  "version": "0.1.0",
+  "description": "Unofficial copy-trading CLI and library for Papertrade (1000x synthetic perps on HyperEVM): rank leaders, mirror their opens and closes with a trading-only session key, behind hard guardrails. Dry run by default.",
+  "license": "Apache-2.0",
+  "author": "nirholas",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "papertrade-copytrade": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "llms.txt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/papertrade-copytrade.git"
+  },
+  "homepage": "https://papertrade-copytrade.pages.dev",
+  "bugs": {
+    "url": "https://github.com/nirholas/papertrade-copytrade/issues"
+  },
+  "keywords": [
+    "papertrade",
+    "copy-trading",
+    "copytrade",
+    "perps",
+    "hyperevm",
+    "hyperliquid",
+    "trading-bot",
+    "cli",
+    "social-trading",
+    "perpetuals",
+    "npx",
+    "session-keys",
+    "risk-management",
+    "defi",
+    "typescript",
+    "crypto",
+    "web3",
+    "leaderboard",
+    "automated-trading"
+  ],
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p site/functions",
+    "test": "vitest run",
+    "build:site": "node site/build.mjs",
+    "dev:site": "npm run build:site && cd site && wrangler pages dev --port 8797",
+    "deploy:site": "npm run build:site && cd site && wrangler pages deploy",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "viem": "^2.58.13"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "papertrade-sdk": "github:nirholas/papertrade-sdk",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261006.1": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.27.7": true
+  },
+  "overrides": {
+    "tsup": {
+      "esbuild": "$esbuild"
+    },
+    "semver": "7.8.5",
+    "tslib": "2.8.1",
+    "ws": "^8.23.1"
+  }
+}
